@@ -21,6 +21,8 @@ RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o smokeping .
 # Runtime stage
 FROM alpine:latest
 
+RUN apk add --no-cache tini
+
 # Install mtr and ca-certificates
 RUN apk --no-cache add mtr ca-certificates
 
@@ -46,4 +48,5 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
     CMD wget --quiet --tries=1 --spider http://localhost:8080/health || exit 1
 
 # Default command
-ENTRYPOINT ["./smokeping"]
+ENTRYPOINT ["/sbin/tini", "--"]
+CMD ["/app/smokeping"]

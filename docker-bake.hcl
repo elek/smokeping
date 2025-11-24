@@ -25,12 +25,12 @@ target "build" {
 }
 
 target "smokeping-local" {
-  inherits = ["smokeping"]
+  inherits = ["build"]
   tags = ["smokeping:local"]
   platforms = ["linux/amd64"]
 }
 
 target "smokeping-push" {
-  inherits = ["smokeping"]
+  inherits = ["build"]
   output = ["type=registry"]
 }
